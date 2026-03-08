@@ -1,0 +1,28 @@
+# Dependency files
+node_modules/
+package-lock.json
+
+# Build files
+dist/
+coverage/
+*.js.map
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+
+# Credentials
+credentials.json
+.env
+
+# IDE
+.opencode/
+.vscode/
+.idea/
+
+# vscode workspace settings
+*.code-workspace

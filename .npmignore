@@ -1,0 +1,27 @@
+# VCS / CI / editor metadata
+.git/
+.github/
+.vscode/
+.opencode/
+.DS_Store
+
+# Dependencies and lockfiles
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+
+# Local logs and secrets
+*.log
+npm-debug.log*
+credentials.json
+.env
+
+# Development-only configuration
+tsconfig.json
+vitest.config.ts
+
+# Tests
+test/
+tests/
+*.test.ts
+*.spec.ts

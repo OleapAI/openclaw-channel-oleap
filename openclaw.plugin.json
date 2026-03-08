@@ -1,0 +1,9 @@
+{
+  "id": "oleap",
+  "channels": ["oleap"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {}
+  }
+}
