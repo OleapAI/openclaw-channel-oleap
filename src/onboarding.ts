@@ -168,7 +168,7 @@ export const oleapOnboardingAdapter: ChannelOnboardingAdapter = {
       channel,
       configured,
       statusLines: [`Oleap: ${configured ? "configured" : "needs setup"}`],
-      selectionHint: configured ? "configured" : "Oleap 企业通讯",
+      selectionHint: configured ? "configured" : "黄鹂智声",
       quickstartScore: configured ? 1 : 4,
     });
   },
