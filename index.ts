@@ -5,7 +5,7 @@ import { setOleapRuntime } from "./src/runtime";
 import type { OleapPluginModule } from "./src/types";
 
 const plugin: OleapPluginModule = {
-  id: "oleap",
+  id: "openclaw-channel-oleap",
   name: "Oleap Channel",
   description: "Oleap messaging channel via WebSocket or HTTP polling",
   configSchema: emptyPluginConfigSchema(),

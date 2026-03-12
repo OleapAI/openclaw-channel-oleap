@@ -66,13 +66,13 @@ const oleapMessageActions: ChannelMessageActionAdapter = {
 };
 
 export const oleapPlugin: OleapChannelPlugin = {
-  id: "oleap",
+  id: "openclaw-channel-oleap",
   meta: {
-    id: "oleap",
+    id: "openclaw-channel-oleap",
     label: "Oleap",
     selectionLabel: "Oleap",
-    docsPath: "/channels/oleap",
-    blurb: "Oleap 企业通讯平台，支持 WebSocket 和轮询模式。",
+    docsPath: "/channels/openclaw-channel-oleap",
+    blurb: "Oleap App 直连 OpenClaw，支持 WebSocket 和轮询模式。",
     aliases: ["ol"],
   },
   configSchema: pluginSdk.buildChannelConfigSchema(OleapConfigSchema),
@@ -85,7 +85,7 @@ export const oleapPlugin: OleapChannelPlugin = {
     nativeCommands: false,
     blockStreaming: false,
   },
-  reload: { configPrefixes: ["channels.oleap"] },
+  reload: { configPrefixes: ["channels.openclaw-channel-oleap"] },
   config: {
     listAccountIds: (cfg: OpenClawConfig): string[] => {
       const config = getConfig(cfg);
@@ -125,8 +125,8 @@ export const oleapPlugin: OleapChannelPlugin = {
     resolveDmPolicy: ({ account }: any) => ({
       policy: account.config?.dmPolicy || "open",
       allowFrom: account.config?.allowFrom || [],
-      policyPath: "channels.oleap.dmPolicy",
-      allowFromPath: "channels.oleap.allowFrom",
+      policyPath: "channels.openclaw-channel-oleap.dmPolicy",
+      allowFromPath: "channels.openclaw-channel-oleap.allowFrom",
       approveHint: "使用 /allow oleap:<userId> 批准用户",
       normalizeEntry: (raw: string) => raw.replace(/^(oleap|ol):/i, ""),
     }),
@@ -165,7 +165,7 @@ export const oleapPlugin: OleapChannelPlugin = {
           throw new Error(result.error || "sendText failed");
         }
         return {
-          channel: "oleap",
+          channel: "openclaw-channel-oleap",
           messageId: result.msgId || randomUUID(),
         };
       } catch (err: any) {
@@ -352,7 +352,7 @@ export const oleapPlugin: OleapChannelPlugin = {
         if (!account.configured) {
           return [
             {
-              channel: "oleap",
+              channel: "openclaw-channel-oleap",
               accountId: account.accountId,
               kind: "config" as const,
               message: "Account not configured (missing host, userId, or token)",

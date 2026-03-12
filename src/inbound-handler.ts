@@ -97,7 +97,7 @@ export async function handleOleapMessage(params: HandleOleapMessageParams): Prom
 
   const route = rt.channel.routing.resolveAgentRoute({
     cfg,
-    channel: "oleap",
+    channel: "openclaw-channel-oleap",
     accountId,
     peer: { kind: isDirect ? "direct" : "group", id: isDirect ? senderId : groupId },
   });
@@ -138,12 +138,12 @@ export async function handleOleapMessage(params: HandleOleapMessageParams): Prom
     GroupSubject: isDirect ? undefined : groupName,
     SenderName: senderName,
     SenderId: senderId,
-    Provider: "oleap",
-    Surface: "oleap",
+    Provider: "openclaw-channel-oleap",
+    Surface: "openclaw-channel-oleap",
     MessageSid: data.msgId,
     Timestamp: data.timestamp,
     CommandAuthorized: true,
-    OriginatingChannel: "oleap",
+    OriginatingChannel: "openclaw-channel-oleap",
     OriginatingTo: to,
   });
 
@@ -151,7 +151,7 @@ export async function handleOleapMessage(params: HandleOleapMessageParams): Prom
     storePath,
     sessionKey: ctx.SessionKey || route.sessionKey,
     ctx,
-    updateLastRoute: { sessionKey: route.mainSessionKey, channel: "oleap", to, accountId },
+    updateLastRoute: { sessionKey: route.mainSessionKey, channel: "openclaw-channel-oleap", to, accountId },
     onRecordError: (err: unknown) => {
       log?.error?.(`[Oleap] Failed to record inbound session: ${String(err)}`);
     },

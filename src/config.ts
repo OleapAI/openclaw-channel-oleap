@@ -26,7 +26,7 @@ export function mergeAccountWithDefaults(
  * Resolve Oleap config for an account.
  */
 export function getConfig(cfg: OpenClawConfig, accountId?: string): OleapConfig {
-  const oleapCfg = cfg?.channels?.oleap as OleapConfig | undefined;
+  const oleapCfg = cfg?.channels?.["openclaw-channel-oleap"] as OleapConfig | undefined;
   if (!oleapCfg) {
     return {} as OleapConfig;
   }

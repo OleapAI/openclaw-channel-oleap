@@ -1,7 +1,7 @@
 {
-  "name": "@oleap/channel-oleap",
+  "name": "@oleap/openclaw-channel-oleap",
   "version": "0.1.0",
-  "description": "Oleap channel plugin for OpenClaw",
+  "description": "OpenClaw Oleap channel plugin",
   "keywords": [
     "bot",
     "channel",
@@ -40,14 +40,14 @@
       "./index.ts"
     ],
     "channels": [
-      "oleap"
+      "openclaw-channel-oleap"
     ],
     "installDependencies": true,
     "channel": {
-      "id": "oleap",
+      "id": "openclaw-channel-oleap",
       "label": "Oleap",
-      "selectionLabel": "Oleap",
-      "docsPath": "/channels/oleap",
+      "selectionLabel": "Oleap (黄鹂智声)",
+      "docsPath": "/channels/openclaw-channel-oleap",
       "docsLabel": "oleap",
       "blurb": "Oleap 企业通讯平台，支持 WebSocket 和轮询模式。",
       "order": 80,

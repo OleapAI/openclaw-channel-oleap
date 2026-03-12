@@ -1,6 +1,6 @@
 {
-  "id": "oleap",
-  "channels": ["oleap"],
+  "id": "openclaw-channel-oleap",
+  "channels": ["openclaw-channel-oleap"],
   "configSchema": {
     "type": "object",
     "additionalProperties": true,

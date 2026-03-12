@@ -3,7 +3,7 @@ import { DEFAULT_ACCOUNT_ID, normalizeAccountId } from "openclaw/plugin-sdk";
 import type { OleapConfig, OleapChannelConfig } from "./types";
 import { listOleapAccountIds, resolveOleapAccount } from "./types";
 
-const channel = "oleap" as const;
+const channel = "openclaw-channel-oleap" as const;
 
 function isConfigured(account: OleapConfig): boolean {
   return Boolean(account.host && account.userId && account.token);
@@ -63,7 +63,7 @@ function applyAccountConfig(params: {
 }): OpenClawConfig {
   const { cfg, accountId, input } = params;
   const useDefault = accountId === DEFAULT_ACCOUNT_ID;
-  const base = cfg.channels?.oleap as OleapChannelConfig | undefined;
+  const base = cfg.channels?.["openclaw-channel-oleap"] as OleapChannelConfig | undefined;
 
   const payload: Partial<OleapConfig> = {
     ...(input.host ? { host: input.host } : {}),
@@ -84,7 +84,7 @@ function applyAccountConfig(params: {
       ...cfg,
       channels: {
         ...cfg.channels,
-        oleap: {
+        "openclaw-channel-oleap": {
           ...base,
           enabled: true,
           ...payload,
@@ -101,7 +101,7 @@ function applyAccountConfig(params: {
     ...cfg,
     channels: {
       ...cfg.channels,
-      oleap: {
+      "openclaw-channel-oleap": {
         ...base,
         enabled: base?.enabled ?? true,
         accounts: {
