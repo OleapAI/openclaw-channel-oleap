@@ -25,15 +25,6 @@ const OleapAccountConfigSchema = z.object({
   /** Whether to use secure connection (wss/https) */
   secure: z.boolean().optional().default(true),
 
-  /** Direct message policy: open or allowlist */
-  dmPolicy: z.enum(["open", "allowlist"]).optional().default("open"),
-
-  /** Group message policy: open or allowlist */
-  groupPolicy: z.enum(["open", "allowlist"]).optional().default("open"),
-
-  /** List of allowed user/group IDs for allowlist policy */
-  allowFrom: z.array(z.string()).optional(),
-
   /** Enable debug logging */
   debug: z.boolean().optional().default(false),
 

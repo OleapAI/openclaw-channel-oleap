@@ -121,18 +121,9 @@ export const oleapPlugin: OleapChannelPlugin = {
       configured: Boolean(account.config?.host),
     }),
   },
-  security: {
-    resolveDmPolicy: ({ account }: any) => ({
-      policy: account.config?.dmPolicy || "open",
-      allowFrom: account.config?.allowFrom || [],
-      policyPath: "channels.openclaw-channel-oleap.dmPolicy",
-      allowFromPath: "channels.openclaw-channel-oleap.allowFrom",
-      approveHint: "使用 /allow oleap:<userId> 批准用户",
-      normalizeEntry: (raw: string) => raw.replace(/^(oleap|ol):/i, ""),
-    }),
-  },
+  security: {},
   groups: {
-    resolveRequireMention: ({ cfg }: any): boolean => getConfig(cfg).groupPolicy !== "open",
+    resolveRequireMention: (): boolean => false,
     resolveGroupIntroHint: ({ groupId }: any): string | undefined => {
       return `Oleap group: conversationId=${groupId}`;
     },
@@ -258,7 +249,6 @@ export const oleapPlugin: OleapChannelPlugin = {
             accountId: account.accountId,
             data,
             log: ctx.log,
-            oleapConfig: config,
             sendFn: async (conversationId: string, text: string) => {
               return sendMessage(config, conversationId, text, {
                 log: ctx.log,

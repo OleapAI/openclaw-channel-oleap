@@ -2,41 +2,18 @@
  * Inbound message handler for Oleap Channel
  *
  * Processes incoming messages through:
- * 1. Authorization check (DM/group policy)
- * 2. Route resolution
- * 3. Message formatting
- * 4. Session recording
- * 5. Reply dispatch
+ * 1. Route resolution
+ * 2. Message formatting
+ * 3. Session recording
+ * 4. Reply dispatch
  */
 
 import { getOleapRuntime } from "./runtime";
 import type { HandleOleapMessageParams } from "./types";
 import { maskSensitiveData } from "./utils";
 
-/**
- * Check if a sender is allowed by allowlist
- */
-function isSenderAllowed(allowFrom: string[], senderId: string): boolean {
-  const normalizedSender = senderId.toLowerCase();
-  return allowFrom.some((entry) => {
-    const normalized = entry.replace(/^(oleap|ol):/i, "").toLowerCase();
-    return normalized === normalizedSender;
-  });
-}
-
-/**
- * Check if a group is allowed by allowlist
- */
-function isGroupAllowed(allowFrom: string[], groupId: string): boolean {
-  const normalizedGroup = groupId.toLowerCase();
-  return allowFrom.some((entry) => {
-    const normalized = entry.replace(/^(oleap|ol):/i, "").toLowerCase();
-    return normalized === normalizedGroup;
-  });
-}
-
 export async function handleOleapMessage(params: HandleOleapMessageParams): Promise<void> {
-  const { cfg, accountId, data, log, oleapConfig, sendFn } = params;
+  const { cfg, accountId, data, log, sendFn } = params;
   const rt = getOleapRuntime();
 
   log?.debug?.("[Oleap] Full Inbound Data: " + JSON.stringify(maskSensitiveData(data)));
@@ -51,49 +28,6 @@ export async function handleOleapMessage(params: HandleOleapMessageParams): Prom
   const senderName = data.senderName || "Unknown";
   const groupId = data.conversationId;
   const groupName = data.conversationTitle || "Group";
-
-  // Authorization guard (DM/group policy)
-  if (isDirect) {
-    const dmPolicy = oleapConfig.dmPolicy || "open";
-    const allowFrom = oleapConfig.allowFrom || [];
-
-    if (dmPolicy === "allowlist") {
-      if (!isSenderAllowed(allowFrom, senderId)) {
-        log?.debug?.(
-          `[Oleap] DM blocked: senderId=${senderId} not in allowlist`,
-        );
-        try {
-          await sendFn(
-            data.conversationId,
-            `访问受限\n\n您的用户ID：${senderId}\n\n请联系管理员将此ID添加到允许列表中。`,
-          );
-        } catch (err: any) {
-          log?.debug?.(`[Oleap] Failed to send access denied message: ${err.message}`);
-        }
-        return;
-      }
-    }
-  } else {
-    const groupPolicy = oleapConfig.groupPolicy || "open";
-    const allowFrom = oleapConfig.allowFrom || [];
-
-    if (groupPolicy === "allowlist") {
-      if (!isGroupAllowed(allowFrom, groupId)) {
-        log?.debug?.(
-          `[Oleap] Group blocked: conversationId=${groupId} not in allowlist`,
-        );
-        try {
-          await sendFn(
-            data.conversationId,
-            `访问受限\n\n群聊ID：${groupId}\n\n请联系管理员将此ID添加到允许列表中。`,
-          );
-        } catch (err: any) {
-          log?.debug?.(`[Oleap] Failed to send group access denied message: ${err.message}`);
-        }
-        return;
-      }
-    }
-  }
 
   const route = rt.channel.routing.resolveAgentRoute({
     cfg,

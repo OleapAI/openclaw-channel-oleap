@@ -9,13 +9,6 @@ function isConfigured(account: OleapConfig): boolean {
   return Boolean(account.host && account.userId && account.token);
 }
 
-function parseList(value: string): string[] {
-  return value
-    .split(/[\n,;]+/g)
-    .map((entry) => entry.trim())
-    .filter(Boolean);
-}
-
 async function promptOleapAccountId(options: {
   cfg: OpenClawConfig;
   prompter: WizardPrompter;
@@ -71,9 +64,6 @@ function applyAccountConfig(params: {
     ...(input.token ? { token: input.token } : {}),
     ...(input.transport ? { transport: input.transport } : {}),
     ...(input.secure !== undefined ? { secure: input.secure } : {}),
-    ...(input.dmPolicy ? { dmPolicy: input.dmPolicy } : {}),
-    ...(input.groupPolicy ? { groupPolicy: input.groupPolicy } : {}),
-    ...(input.allowFrom && input.allowFrom.length > 0 ? { allowFrom: input.allowFrom } : {}),
     ...(typeof input.maxReconnectCycles === "number"
       ? { maxReconnectCycles: input.maxReconnectCycles }
       : {}),
@@ -187,34 +177,6 @@ export const oleapOnboardingAdapter: ChannelOnboardingAdapter = {
       initialValue: resolved.secure ?? true,
     });
 
-    const dmPolicyValue = await prompter.select({
-      message: "Direct message policy",
-      options: [
-        { label: "Open - anyone can DM", value: "open" },
-        { label: "Allowlist - only allowed users", value: "allowlist" },
-      ],
-      initialValue: resolved.dmPolicy ?? "open",
-    });
-
-    let allowFrom: string[] | undefined;
-    if (dmPolicyValue === "allowlist") {
-      const entry = await prompter.text({
-        message: "Allowed user IDs (comma-separated)",
-        placeholder: "user1, user2",
-      });
-      const parsed = parseList(String(entry ?? ""));
-      allowFrom = parsed.length > 0 ? parsed : undefined;
-    }
-
-    const groupPolicyValue = await prompter.select({
-      message: "Group message policy",
-      options: [
-        { label: "Open - any group can use bot", value: "open" },
-        { label: "Allowlist - only allowed groups", value: "allowlist" },
-      ],
-      initialValue: resolved.groupPolicy ?? "open",
-    });
-
     const next = applyAccountConfig({
       cfg,
       accountId,
@@ -224,9 +186,6 @@ export const oleapOnboardingAdapter: ChannelOnboardingAdapter = {
         token: String(token).trim(),
         transport: transportValue as "ws" | "polling",
         secure: secureValue,
-        dmPolicy: dmPolicyValue as "open" | "allowlist",
-        groupPolicy: groupPolicyValue as "open" | "allowlist",
-        allowFrom,
       },
     });
 

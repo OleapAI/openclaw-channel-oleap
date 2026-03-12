@@ -32,9 +32,6 @@ export interface OleapConfig extends OpenClawConfig {
   transport?: "ws" | "polling";
   pollingIntervalMs?: number;
   secure?: boolean;
-  dmPolicy?: "open" | "allowlist";
-  groupPolicy?: "open" | "allowlist";
-  allowFrom?: string[];
   debug?: boolean;
   accounts?: Record<string, OleapConfig>;
   // Connection robustness
@@ -57,9 +54,6 @@ export interface OleapChannelConfig {
   transport?: "ws" | "polling";
   pollingIntervalMs?: number;
   secure?: boolean;
-  dmPolicy?: "open" | "allowlist";
-  groupPolicy?: "open" | "allowlist";
-  allowFrom?: string[];
   debug?: boolean;
   accounts?: Record<string, OleapConfig>;
   maxConnectionAttempts?: number;
@@ -168,7 +162,6 @@ export interface HandleOleapMessageParams {
   accountId: string;
   data: OleapInboundMessage;
   log?: any;
-  oleapConfig: OleapConfig;
   sendFn: (conversationId: string, text: string) => Promise<{ ok: boolean; msgId?: string; error?: string }>;
 }
 
@@ -264,9 +257,6 @@ export function resolveOleapAccount(
       transport: oleap?.transport,
       pollingIntervalMs: oleap?.pollingIntervalMs,
       secure: oleap?.secure,
-      dmPolicy: oleap?.dmPolicy,
-      groupPolicy: oleap?.groupPolicy,
-      allowFrom: oleap?.allowFrom,
       debug: oleap?.debug,
       accounts: oleap?.accounts,
       maxConnectionAttempts: oleap?.maxConnectionAttempts,

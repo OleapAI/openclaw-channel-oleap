@@ -55,7 +55,7 @@ describe("getConfig", () => {
   it("should return top-level config for default account", () => {
     const cfg = {
       channels: {
-        oleap: {
+        "openclaw-channel-oleap": {
           host: "test.example.com",
           userId: "test-user",
           token: "test-token",
@@ -71,7 +71,7 @@ describe("getConfig", () => {
   it("should merge named account config", () => {
     const cfg = {
       channels: {
-        oleap: {
+        "openclaw-channel-oleap": {
           host: "default.example.com",
           userId: "default-user",
           token: "default-token",
@@ -103,7 +103,7 @@ describe("isConfigured", () => {
   it("should return true when all required fields are present", () => {
     const cfg = {
       channels: {
-        oleap: {
+        "openclaw-channel-oleap": {
           host: "test.example.com",
           userId: "test-user",
           token: "test-token",
@@ -116,7 +116,7 @@ describe("isConfigured", () => {
   it("should return false when token is missing", () => {
     const cfg = {
       channels: {
-        oleap: {
+        "openclaw-channel-oleap": {
           host: "test.example.com",
           userId: "test-user",
         },

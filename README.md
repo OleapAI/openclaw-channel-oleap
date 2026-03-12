@@ -10,7 +10,6 @@ Oleap 企业通讯平台的 [OpenClaw](https://github.com/anthropics/openclaw) �
 - **健壮重连** — 指数退避 + 随机抖动的自动重连机制，支持最大重试次数和周期限制
 - **消息去重** — 基于 msgId 的 60 秒 TTL 去重窗口，防止重复处理
 - **多账户支持** — 频道级默认配置 + 账户级覆盖，适合多环境部署
-- **访问控制** — 私聊和群聊分别支持 `open` / `allowlist` 策略
 - **交互式配置** — Onboarding 向导引导用户从 App 复制粘贴凭证
 - **心跳检测** — 自动响应服务端 ping/pong，检测静默断连
 
@@ -44,7 +43,6 @@ openclaw setup
 2. **User ID** — 从 Oleap App 复制
 3. **Token** — 从 Oleap App 复制
 4. **Transport** — 选择 WebSocket 或 HTTP 轮询
-5. **Security policies** — 配置访问控制策略
 
 也可以直接编辑 `openclaw.yaml`：
 
@@ -56,8 +54,6 @@ channels:
     token: "your-token"
     transport: "ws"          # "ws" | "polling"
     secure: true             # 使用 wss/https
-    dmPolicy: "open"         # "open" | "allowlist"
-    groupPolicy: "open"      # "open" | "allowlist"
 ```
 
 ### 3. 启动
@@ -96,13 +92,10 @@ openclaw start
 | `reconnectJitter` | number | `0.3` | 重连延迟抖动因子（0-1） |
 | `maxReconnectCycles` | number | `10` | 最大运行时重连周期数 |
 
-### 安全策略
+### 其他
 
 | 字段 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `dmPolicy` | `"open"` \| `"allowlist"` | `"open"` | 私聊消息策略 |
-| `groupPolicy` | `"open"` \| `"allowlist"` | `"open"` | 群聊消息策略 |
-| `allowFrom` | string[] | `[]` | 允许的用户/群 ID 列表 |
 | `debug` | boolean | `false` | 启用调试日志 |
 
 ### 多账户配置
@@ -113,7 +106,6 @@ channels:
     # 频道级默认配置
     host: "oleap.example.com"
     secure: true
-    dmPolicy: "open"
 
     # 账户级覆盖
     accounts:
@@ -289,7 +281,6 @@ channel.ts (去重 + in-flight 检查)
     │
     ▼
 inbound-handler.ts
-    ├── 权限检查 (dmPolicy / groupPolicy)
     ├── 路由解析 (runtime.channel.routing)
     ├── 消息格式化 (formatInboundEnvelope)
     ├── 会话记录 (recordInboundSession)
