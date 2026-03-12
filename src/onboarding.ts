@@ -36,17 +36,65 @@ async function promptOleapAccountId(options: {
   return normalizeAccountId(String(newId));
 }
 
+const DEFAULT_HOST = "test.huangliai.com";
+const DEFAULT_TOKEN = "test-token";
+
 async function noteOleapHelp(prompter: WizardPrompter): Promise<void> {
   await prompter.note(
     [
       "You need Oleap application credentials.",
       "1. Open your Oleap App",
-      "2. Go to Settings > Developer > Channel Integration",
-      "3. Copy your User ID and Token",
-      "4. Note the server host address",
+      "2. Tap 'Me' tab at the bottom",
+      "3. Copy your User ID from the top of the page",
+      "4. For production, contact your admin for host and token",
     ].join("\n"),
     "Oleap setup",
   );
+}
+
+/**
+ * Prompt user to select a preset value or enter a custom one.
+ */
+async function promptWithPreset(prompter: WizardPrompter, options: {
+  message: string;
+  presetLabel: string;
+  presetValue: string;
+  otherPlaceholder: string;
+  currentValue?: string;
+  validate?: (value: unknown) => string | undefined;
+}): Promise<string> {
+  const { message, presetLabel, presetValue, otherPlaceholder, currentValue, validate } = options;
+
+  // 如果已有自定义值（非预设值），直接用 text 输入
+  if (currentValue && currentValue !== presetValue) {
+    const value = await prompter.text({
+      message,
+      placeholder: otherPlaceholder,
+      initialValue: currentValue,
+      validate: validate ?? ((v) => (String(v ?? "").trim() ? undefined : "Required")),
+    });
+    return String(value).trim();
+  }
+
+  const selected = await prompter.select({
+    message,
+    options: [
+      { label: presetLabel, value: presetValue },
+      { label: "Other (手动输入)", value: "__other__" },
+    ],
+    initialValue: currentValue ?? presetValue,
+  });
+
+  if (selected === "__other__") {
+    const value = await prompter.text({
+      message,
+      placeholder: otherPlaceholder,
+      validate: validate ?? ((v) => (String(v ?? "").trim() ? undefined : "Required")),
+    });
+    return String(value).trim();
+  }
+
+  return String(selected);
 }
 
 function applyAccountConfig(params: {
@@ -142,11 +190,12 @@ export const oleapOnboardingAdapter: ChannelOnboardingAdapter = {
     const resolved = resolveOleapAccount(cfg, accountId);
     await noteOleapHelp(prompter);
 
-    const host = await prompter.text({
+    const host = await promptWithPreset(prompter, {
       message: "Server host address",
-      placeholder: "oleap.example.com",
-      initialValue: resolved.host ?? undefined,
-      validate: (value) => (String(value ?? "").trim() ? undefined : "Required"),
+      presetLabel: `${DEFAULT_HOST} (测试环境)`,
+      presetValue: DEFAULT_HOST,
+      otherPlaceholder: "your-server.example.com",
+      currentValue: resolved.host ?? undefined,
     });
 
     const userId = await prompter.text({
@@ -156,11 +205,12 @@ export const oleapOnboardingAdapter: ChannelOnboardingAdapter = {
       validate: (value) => (String(value ?? "").trim() ? undefined : "Required"),
     });
 
-    const token = await prompter.text({
-      message: "Token (paste from Oleap App)",
-      placeholder: "tok-xxxxx",
-      initialValue: resolved.token ?? undefined,
-      validate: (value) => (String(value ?? "").trim() ? undefined : "Required"),
+    const token = await promptWithPreset(prompter, {
+      message: "Token",
+      presetLabel: `${DEFAULT_TOKEN} (测试令牌)`,
+      presetValue: DEFAULT_TOKEN,
+      otherPlaceholder: "your-production-token",
+      currentValue: resolved.token ?? undefined,
     });
 
     const transportValue = await prompter.select({

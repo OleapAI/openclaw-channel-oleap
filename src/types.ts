@@ -211,7 +211,7 @@ const DEFAULT_ACCOUNT_ID = "default";
  * List all Oleap account IDs from config
  */
 export function listOleapAccountIds(cfg: OpenClawConfig): string[] {
-  const oleap = cfg.channels?.oleap as OleapChannelConfig | undefined;
+  const oleap = cfg.channels?.["openclaw-channel-oleap"] as OleapChannelConfig | undefined;
   if (!oleap) {
     return [];
   }
@@ -245,7 +245,7 @@ export function resolveOleapAccount(
   accountId?: string | null,
 ): ResolvedOleapAccount {
   const id = accountId || DEFAULT_ACCOUNT_ID;
-  const oleap = cfg.channels?.oleap as OleapChannelConfig | undefined;
+  const oleap = cfg.channels?.["openclaw-channel-oleap"] as OleapChannelConfig | undefined;
 
   if (id === DEFAULT_ACCOUNT_ID) {
     const config: OleapConfig = {

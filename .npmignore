@@ -3,6 +3,8 @@
 .github/
 .vscode/
 .opencode/
+.claude/
+.idea/
 .DS_Store
 
 # Dependencies and lockfiles
